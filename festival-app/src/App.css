@@ -1,0 +1,351 @@
+/* ===== 헤더 ===== */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 18px 24px;
+  text-align: center;
+}
+
+.header a {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ===== 본문 영역 ===== */
+.main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+.message {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.error {
+  color: #c92a2a;
+}
+
+/* ===== 검색 조건 영역 (지역 / 월 / 검색어) ===== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px 28px;
+  margin-bottom: 24px;
+}
+
+.field,
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field span,
+.search span {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.toolbar select,
+.toolbar input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.toolbar input {
+  width: 220px;
+}
+
+.search button {
+  height: 40px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 월 이동 ‹ 2026년 12월 › */
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 4px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.month-nav strong {
+  min-width: 110px;
+  text-align: center;
+}
+
+.month-nav button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.month-nav button:hover {
+  background: var(--color-accent-soft);
+}
+
+.summary {
+  margin-bottom: 14px;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.summary strong {
+  color: var(--color-accent);
+}
+
+/* ===== 카드 목록 (3열) ===== */
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* 이미지 영역은 비율 고정 (이미지 크기가 제각각이어도 카드 높이가 같게) */
+.card-image {
+  aspect-ratio: 4 / 3;
+  background: #eceae5;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  background: #eceae5;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px 16px;
+}
+
+.card-body h3 {
+  font-size: 16px;
+  /* 이름이 길면 한 줄로 자르고 ... 표시 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.card-region {
+  flex-shrink: 0;
+}
+
+/* ===== 페이지 번호 ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 32px;
+}
+
+.pagination button {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.pagination button.active {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* ===== 상세 화면 ===== */
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-link);
+  font-size: 15px;
+}
+
+.detail-top {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 32px;
+  margin-bottom: 24px;
+}
+
+.detail-image {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #eceae5;
+  align-self: start;
+}
+
+.detail-image img {
+  width: 100%;
+  height: auto;
+}
+
+.detail-image .no-image {
+  aspect-ratio: 3 / 4;
+}
+
+.detail-info h2 {
+  margin: 10px 0 18px;
+  font-size: 26px;
+}
+
+/* 진행 상태 배지 */
+.badge {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #eee;
+  color: #555;
+}
+
+.badge.ongoing {
+  background: #e6f6ea;
+  color: #2b8a3e;
+}
+
+.badge.upcoming {
+  background: #e7f0fd;
+  color: #1c6dd0;
+}
+
+.badge.ended {
+  background: #efefef;
+  color: #868686;
+}
+
+/* 이름 - 값 목록 (기간, 주소, 운영시간 ...) */
+.info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+/* 한 줄 = 이름(80px 고정) + 값(나머지 너비) */
+.info-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 12px;
+}
+
+.info-label {
+  color: var(--color-muted);
+}
+
+.info-list a {
+  color: var(--color-link);
+}
+
+.map-link {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+/* 행사 소개 / 프로그램 박스 */
+.box {
+  padding: 20px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.box h3 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+/* Spring Boot가 <br>을 줄바꿈(\n)으로 바꿔서 보내므로 그대로 줄을 바꿔 보여준다 */
+.multiline {
+  white-space: pre-line;
+}
+
+/* ===== 화면이 좁을 때 ===== */
+@media (max-width: 860px) {
+  .card-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail-top {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-image {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 560px) {
+  .card-list {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar input {
+    width: 160px;
+  }
+}
